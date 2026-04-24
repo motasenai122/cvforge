@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Currículo Minimalista</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #222; margin: 0; padding: 60px; line-height: 1.6; }
+        .header { margin-bottom: 50px; }
+        h1 { font-size: 48px; font-weight: 300; margin: 0; letter-spacing: -1px; }
+        .contact-info { font-size: 14px; color: #666; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { font-size: 13px; font-weight: bold; text-transform: uppercase; color: #999; margin-top: 40px; border-top: 1px solid #eee; padding-top: 10px; letter-spacing: 2px; }
+        .objective { font-size: 18px; color: #444; font-style: italic; }
+        .item { margin-bottom: 25px; }
+        .header-row { display: flex; justify-content: space-between; align-items: baseline; }
+        .title { font-size: 16px; font-weight: bold; }
+        .date { font-size: 12px; color: #888; }
+        .sub-title { font-size: 14px; color: #666; }
+        .description { font-size: 13px; color: #555; margin-top: 8px; }
+        .skill-tag { display: inline-block; margin-right: 15px; font-size: 14px; color: #333; font-weight: 500; }
+        .profile-photo { width: 80px; height: 80px; object-fit: cover; grayscale(100%); margin-bottom: 20px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        {{photo}}
+        <h1>{{fullName}}</h1>
+        <div class="contact-info">
+            {{email}} &bull; {{phone}} &bull; {{cityState}} <br>
+            {{linkedin}}
+        </div>
+    </div>
+
+    <h2>Objetivo</h2>
+    <div class="objective">{{objective}}</div>
+
+    <h2>Experiência Profissional</h2>
+    {{experience}}
+
+    <h2>Formação Acadêmica</h2>
+    {{education}}
+
+    <h2>Habilidades</h2>
+    <div class="skills">
+        {{skills}}
+    </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVForge | Gerador de Currículo Profissional</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Logo -->
+        <header class="main-header">
+            <div class="logo">
+                <h1>CV<span>Forge</span></h1>
+            </div>
+            <nav class="steps-indicator">
+                <div class="step active" data-step="1"><span>Dados</span></div>
+                <div class="step" data-step="2"><span>Objetivo</span></div>
+                <div class="step" data-step="3"><span>Formação</span></div>
+                <div class="step" data-step="4"><span>Experiência</span></div>
+                <div class="step" data-step="5"><span>Finalizar</span></div>
+            </nav>
+        </header>
+
+        <main class="content-wrapper">
+            <!-- Form Section -->
+            <section class="form-section glass">
+                <form id="cv-form">
+                    <!-- Step 1: Personal Data -->
+                    <div class="form-step active" id="step-1">
+                        <h2>Informações Pessoais</h2>
+                        <div class="input-grid">
+                            <div class="input-group">
+                                <label for="fullName">Nome Completo</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Ex: João Silva" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="joao@email.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Telefone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(11) 99999-9999" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cityState">Cidade/Estado</label>
+                                <input type="text" id="cityState" name="cityState" placeholder="São Paulo, SP" required>
+                            </div>
+                            <div class="input-group full-width">
+                                <label for="linkedin">LinkedIn (Opcional)</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/usuario">
+                            </div>
+                            <div class="input-group full-width">
+                                <label for="photo">Foto de Perfil (Opcional)</label>
+                                <input type="file" id="photo-upload" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Objective -->
+                    <div class="form-step" id="step-2">
+                        <h2>Objetivo Profissional</h2>
+                        <div class="input-group full-width">
+                            <label for="objective">Resumo sobre você e seus objetivos</label>
+                            <textarea id="objective" name="objective" rows="6" placeholder="Mínimo 30 caracteres..." required></textarea>
+                            <small class="char-count">0 / 30 caracteres</small>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Education -->
+                    <div class="form-step" id="step-3">
+                        <h2>Formação Acadêmica</h2>
+                        <div id="education-list">
+                            <!-- Dynamically added items -->
+                        </div>
+                        <button type="button" class="btn-secondary" id="add-education">+ Adicionar Formação</button>
+                    </div>
+
+                    <!-- Step 4: Experience -->
+                    <div class="form-step" id="step-4">
+                        <h2>Experiência Profissional</h2>
+                        <div id="experience-list">
+                            <!-- Dynamically added items -->
+                        </div>
+                        <button type="button" class="btn-secondary" id="add-experience">+ Adicionar Experiência</button>
+                    </div>
+
+                    <!-- Step 5: Finalize -->
+                    <div class="form-step" id="step-5">
+                        <h2>Escolha seu Estilo</h2>
+                        <div class="template-selector">
+                            <label class="template-option">
+                                <input type="radio" name="template" value="classic" checked>
+                                <div class="template-card">
+                                    <div class="template-preview classic-thumb"></div>
+                                    <span>Clássico</span>
+                                </div>
+                            </label>
+                            <label class="template-option">
+                                <input type="radio" name="template" value="modern">
+                                <div class="template-card">
+                                    <div class="template-preview modern-thumb"></div>
+                                    <span>Moderno</span>
+                                </div>
+                            </label>
+                            <label class="template-option">
+                                <input type="radio" name="template" value="minimal">
+                                <div class="template-card">
+                                    <div class="template-preview minimal-thumb"></div>
+                                    <span>Minimalista</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <h2>Habilidades</h2>
+                        <div class="input-group full-width">
+                            <label for="skills-input">Digite uma habilidade e pressione Enter</label>
+                            <input type="text" id="skills-input" placeholder="Ex: JavaScript">
+                            <div id="skills-tags" class="tags-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="prev-btn" class="btn-outline hidden">Voltar</button>
+                        <button type="button" id="next-btn" class="btn-primary">Próximo</button>
+                        <button type="submit" id="submit-btn" class="btn-primary hidden">Gerar PDF</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="preview-header">
+                    <h3>Pré-visualização em tempo real</h3>
+                    <div class="preview-status">Sincronizado</div>
+                </div>
+                <div id="preview-container" class="preview-pane">
+                    <!-- Preview content will be injected here -->
+                    <div class="preview-placeholder">
+                        <span class="icon">✨</span>
+                        <p>Preencha os dados para ver a mágica acontecer</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/preview.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>
